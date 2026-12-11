@@ -20,6 +20,21 @@
 		<!-- /Yandex.Metrika counter -->
 		<!-- WebMetrics -->
 		<script defer src="https://app.web-metrics.ru/em.js" data-website-id="8a6cae6f-275a-495b-9093-e243863b503f"></script>
+		<!-- Matomo -->
+		<script>
+			var _paq = window._paq = window._paq || [];
+			_paq.push(['trackPageView']);
+			_paq.push(['enableLinkTracking']);
+			(function () {
+				var u = 'https://githubsm.matomo.cloud/';
+				_paq.push(['setTrackerUrl', u + 'matomo.php']);
+				_paq.push(['setSiteId', '1']);
+				var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+				g.async = true; g.src = 'https://cdn.matomo.cloud/githubsm.matomo.cloud/matomo.js';
+				s.parentNode.insertBefore(g, s);
+			})();
+		</script>
+		<!-- End Matomo Code -->
 	</head>
 	<body>
 		<div class="wrapper">
@@ -281,6 +296,7 @@
 					submitted = true;
 					HTMLFormElement.prototype.submit.call(form);
 				}
+				window._paq.push(['trackEvent', 'survey_submit', 'submit']);
 				window.setTimeout(continueSubmission, 800);
 				if (typeof window.ym === 'function') {
 					window.ym(115028070, 'reachGoal', 'survey_submit', {}, continueSubmission);
